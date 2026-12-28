@@ -13,8 +13,8 @@ jobs:
         run: |
           for z in *.zip; do [ -f "$z" ] && unzip -o "$z"; done
           f=$(find . -name settings.gradle.kts | head -n 1)
-          if [ -z "$f" ]; then echo "settings.gradle.kts not found"; find . -type f -not -path './.git/*'; exit 1; fi
           cd "$(dirname "$f")"
+          sed -i 's/runOnUiThread/mainExecutor.execute/' app/src/main/java/com/example/facecontrol/FaceService.kt
           gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with: { name: FaceControl-apk, path: "**/app-debug.apk" }
